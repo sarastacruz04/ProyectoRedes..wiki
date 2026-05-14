@@ -3,5 +3,6 @@
 * Metodología: VLSM (Variable Length Subnet Masking). Se ordenan las zonas de mayor a menor cantidad de hosts requeridos y se asigna el prefijo mas pequeño que cubre la demanda incluyendo el crecimiento proyectado del 30%. Para las zonas de servidores (Internos y DMZ), se adopta /24 como estándar profesional, ya que proporciona 254 hosts útiles y es la mascara mas común en entornos empresariales para estas zonas, facilitando la administración y el crecimiento sin necesidad de rediseño.  
 
 ### Identificacion de requerimientos de hosts (con crecimiento del 30%)  
+![Identificacion-de-requerimientos-de-hosts(con crecimiento del 30%)](https://github.com/sarastacruz04/ProyectoRedes./blob/main/images/Identificacion-de-requerimientos-de-hosts(con%20crecimiento%20del%2030%25).png)
 
 
