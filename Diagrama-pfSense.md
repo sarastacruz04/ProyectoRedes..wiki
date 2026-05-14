@@ -1,0 +1,1 @@
+![Diagrama](https://raw.githubusercontent.com/sarastacruz04/ProyectoRedes./main/images/Diagrama.png)
