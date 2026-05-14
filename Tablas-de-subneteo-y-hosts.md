@@ -7,7 +7,10 @@
 
 ### Calculo de prefijos óptimos  
 Para cada zona se determina la potencia de 2 inmediatamente superior al numero de hosts requeridos, y se calcula el prefijo correspondiente:
-![Calculo-de-prefijos-óptimos](https://raw.githubusercontent.com/sarastacruz04/ProyectoRedes./main/images/Calculo-de-prefijos-óptimos.png)
+![Calculo-de-prefijos-óptimos](https://raw.githubusercontent.com/sarastacruz04/ProyectoRedes./main/images/Calculo-de-prefijos-óptimos.png)  
+
+### Asignación de subredes — Tabla de direccionamiento completa  
+Se asignan bloques contiguos desde la dirección de partida 172.16.0.0/16, comenzando con la zona de mayor tamaño (LAN):
 
 
 
