@@ -1,1 +1,1 @@
-[ListadoEquipos](https://raw.githubusercontent.com/sarastacruz04/ProyectoRedes./main/images/ListadoEquipos.png)
+![ListadoEquipos](https://raw.githubusercontent.com/sarastacruz04/ProyectoRedes./main/images/ListadoEquipos.png)
