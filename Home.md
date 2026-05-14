@@ -24,6 +24,7 @@
 - [Listado de Equipos y Servidores](Listado-de-Equipos-y-Servidores) 
 - [Justificación del Sistema Operativo y Servicios Asignados](Justificación-del-Sistema-Operativo-y-Servicios-Asignados) 
 - [Direccionamiento IP (VLSM)](Tablas-de-subneteo-y-hosts)
+- [Análisis de Requerimientos y Preguntas Guía](Análisis-de-Requerimientos-y-Preguntas-Guía)
 
 ### Implementación  
 - [Entorno de Implementación](Hipervisor-y-redes-virtuales)  
