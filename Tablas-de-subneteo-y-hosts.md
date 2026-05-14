@@ -6,7 +6,7 @@
 ![Identificación-de-requerimientos-de-hosts(con crecimiento del 30%)](https://github.com/sarastacruz04/ProyectoRedes./blob/main/images/Identificacion-de-requerimientos-de-hosts(con%20crecimiento%20del%2030%25).png)  
 
 ### Calculo de prefijos óptimos  
-![Calculo-de-prefijos-óptimos](url)
+![Calculo-de-prefijos-óptimos](https://raw.githubusercontent.com/sarastacruz04/ProyectoRedes./main/images/Calculo-de-prefijos-óptimos.png)
 
 
 
