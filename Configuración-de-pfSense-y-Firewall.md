@@ -3,7 +3,7 @@
 **Responsable:** Diego Gomez Papagayo  
 **Requerimiento cubierto:** R2, R3 y R7 — Control de acceso perimetral y filtrado web  
 **Dispositivo:** FW-PFSENSE — pfSense 2.7 — Todas las zonas  
-**Dominio:** `sdmc.net`  1. 1. 1. 
+**Dominio:** `sdmc.net`  
 **Tecnología:** pfSense + Squid + SquidGuard
 
 -----
