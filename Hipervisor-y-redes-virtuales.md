@@ -6,6 +6,8 @@
 **Dominio:** `sdmc.net`
 
 ---
+![Diagrama](https://raw.githubusercontent.com/sarastacruz04/ProyectoRedes./main/images/[VMSettings.jpeg]
+![Diagrama](https://raw.githubusercontent.com/sarastacruz04/ProyectoRedes./main/images/[VisualNetwork.jpeg]
 
 # Tabla de Contenido
 
