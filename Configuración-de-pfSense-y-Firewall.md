@@ -228,3 +228,10 @@ En la **capa de transporte (Capa 4)**. pfSense inspecciona el puerto destino (22
 
 **¿Por qué el DNS debe estar en la zona interna y no en la DMZ?**
 Si el DNS estuviera en la DMZ quedaría expuesto a Internet, siendo vulnerable a DNS cache poisoning. En la zona interna está protegido por pfSense.
+
+-----
+
+**Responsable:** Diego Alejandro Gómez  
+**Asignatura:** Redes y Comunicación de Datos — 2026-1  
+**Empresa:** SurConnect IT Solutions  
+**Dominio:** `sdmc.net`
