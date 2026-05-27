@@ -1,5 +1,12 @@
 # Control de Acceso y Seguridad Perimetral — 5.3
 
+**Responsable:** Diego Alejandro Gómez  
+**Asignatura:** Redes y Comunicación de Datos — 2026-1  
+**Empresa:** SurConnect IT Solutions  
+**Dominio:** `sdmc.net`
+
+-----
+
 ## 1. Introducción
 
 El punto 5.3 del proyecto exige configurar el dispositivo de control de acceso —implementado con pfSense— para aplicar las políticas de seguridad perimetral que responden a los requerimientos R2, R3 y R7 del Gerente de TI. El principio guía es el de **mínimo privilegio**: cada zona de la red solo puede acceder a los recursos y puertos estrictamente necesarios. El tráfico no contemplado explícitamente es denegado por defecto.
@@ -229,9 +236,5 @@ En la **capa de transporte (Capa 4)**. pfSense inspecciona el puerto destino (22
 **¿Por qué el DNS debe estar en la zona interna y no en la DMZ?**
 Si el DNS estuviera en la DMZ quedaría expuesto a Internet, siendo vulnerable a DNS cache poisoning. En la zona interna está protegido por pfSense.
 
------
 
-**Responsable:** Diego Alejandro Gómez  
-**Asignatura:** Redes y Comunicación de Datos — 2026-1  
-**Empresa:** SurConnect IT Solutions  
-**Dominio:** `sdmc.net`
+
