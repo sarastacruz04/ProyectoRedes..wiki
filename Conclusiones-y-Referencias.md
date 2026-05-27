@@ -1,6 +1,6 @@
 # Conclusiones y Referencias
  
-Responsable: Sara Santacruz Corredor  
+Responsable: Diego Alejandro Gómez
 Asignatura: Redes y Comunicación de Datos — 2026-1  
 Empresa: SurConnect IT Solutions  
 Dominio: sdmc.net
