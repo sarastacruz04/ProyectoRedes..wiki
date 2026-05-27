@@ -12,15 +12,14 @@ Dominio: sdmc.net
 1. Resumen Ejecutivo
 2. Cumplimiento de Requerimientos
 3. Resultados por Componente
-4. Incidente Técnico — SRV-FILES (R6)
-5. Métricas de la Implementación
-6. Lecciones Aprendidas
-7. Conclusión del Análisis
+4. Métricas de la Implementación
+5. Lecciones Aprendidas
+6. Conclusión del Análisis
 ---
  
 ## 1. Resumen Ejecutivo
  
-El proyecto de diseño e implementación de la red empresarial de SurConnect IT Solutions logró implementar y validar de forma exitosa la arquitectura de segmentación por zonas, la autenticación centralizada, el filtrado de contenido web, el control de acceso perimetral y el portal corporativo. De los seis requerimientos técnicos principales (R2, R3, R5, R6, R7 y la infraestructura base), cinco quedaron completamente operativos y validados en el entorno de laboratorio. El requerimiento R6 (servidor de archivos SMB) quedó documentado y configurado a nivel de comandos, pero no pudo validarse en producción debido a un fallo de acceso a la máquina virtual SRV-FILES durante la fase final de pruebas.
+El proyecto de diseño e implementación de la red empresarial de SurConnect IT Solutions logró implementar y validar de forma exitosa la totalidad de la arquitectura propuesta: segmentación por zonas, autenticación centralizada, filtrado de contenido web, control de acceso perimetral, repositorio de software restringido por grupo y portal corporativo en la DMZ. Los seis requerimientos técnicos principales (R2, R3, R5, R6, R7 y la infraestructura base) quedaron completamente operativos y validados en el entorno de laboratorio.
  
 ---
  
@@ -32,10 +31,10 @@ El proyecto de diseño e implementación de la red empresarial de SurConnect IT 
 | R2 — Control de administración remota | Solo SSH (22) y RDP (3389); bloqueo de TeamViewer, AnyDesk, VNC | ✅ Completado | Reglas pfSense OPT1/OPT2 |
 | R3 — Filtrado de contenido web | Squid + SquidGuard en pfSense, bloqueo por categorías | ✅ Completado | Configuración Squid activa |
 | R5 — Autenticación centralizada y GPOs | AD DS en SRV-AD, 4 GPOs, delegación SoporteTI | ✅ Completado | E-01 a E-12 |
-| R6 — Repositorio SMB | Share SMB restringido a GRP-SoporteTI en SRV-FILES | ⚠️ Parcial | Documentado, sin validación en producción |
+| R6 — Repositorio SMB | Share SMB restringido a GRP-SoporteTI en SRV-FILES, acceso denegado a empleados normales | ✅ Completado | E-S01 a E-S04 |
 | R7 — Servidor web corporativo en DMZ | Nginx + HTTPS en SRV-WEB, NAT desde WAN, DNS interno | ✅ Completado | E-W01 a E-W04 |
  
-**Tasa de cumplimiento: 5/6 requerimientos validados en producción (83%)**
+**Tasa de cumplimiento: 6/6 requerimientos validados en producción (100%)**
  
 ---
  
@@ -75,56 +74,17 @@ Un reto resuelto fue el problema de NAT Hairpin, donde los clientes LAN intentab
  
 ### 3.5 Servidor de archivos SMB — Camilo (R6)
  
-La configuración del recurso compartido SMB en SRV-FILES fue diseñada, documentada y los comandos PowerShell verificados. Se definió la doble capa de permisos (SMB + NTFS ACL) para garantizar que únicamente GRP-SoporteTI tenga acceso al repositorio de software autorizado.
- 
-Sin embargo, durante la fase de validación en producción no fue posible acceder a la VM SRV-FILES debido a un fallo de autenticación en VMware: la contraseña de la máquina virtual fue rechazada por el hipervisor sin que hubiera sido modificada por el equipo. Este incidente impidió ejecutar los comandos de configuración y capturar las evidencias E-S01 a E-S04.
+El recurso compartido SMB en SRV-FILES quedó configurado y validado con doble capa de permisos (SMB + NTFS ACL). Se verificó que el usuario soporte.tecnico01 (miembro de GRP-SoporteTI) accede correctamente al repositorio desde PC-WIN-02 y puede ver el instalador de prueba (7z2601-x64.exe). El usuario juan.garcia recibió el error de acceso denegado esperado al intentar acceder desde PC-WIN-01, confirmando que la restricción por grupo funciona correctamente.
  
 ---
  
-## 4. Incidente Técnico — SRV-FILES (R6)
- 
-### Descripción del incidente
- 
-Durante la fase final de implementación, la máquina virtual SRV-FILES (Windows Server 2022, zona Servidores Internos) presentó un fallo de autenticación en VMware Workstation Pro que impidió el acceso a la consola de la VM. La contraseña ingresada fue rechazada a pesar de no haber sido modificada por ningún integrante del equipo.
- 
-### Causa probable
- 
-En entornos virtualizados con VMware, un snapshot restaurado o una suspensión prolongada puede causar desincronización entre el estado guardado de la VM y las credenciales del sistema operativo huésped, especialmente en Windows Server cuando la política de contraseñas de dominio ha sido aplicada durante una sesión anterior y el equipo no completó el proceso de unión al dominio correctamente.
- 
-### Impacto
- 
-| Elemento | Impacto |
-|---|---|
-| Configuración SMB | No ejecutada en producción |
-| Permisos NTFS | No aplicados |
-| Evidencias E-S01 a E-S04 | No capturadas |
-| Resto del proyecto | Sin impacto — SRV-FILES es independiente del resto de la arquitectura |
- 
-### Procedimiento de recuperación propuesto
- 
-```
-1. Arrancar SRV-FILES en VMware
-2. En la pantalla de login de Windows Server → Accessibility options → On-Screen Keyboard
-3. Intentar con contraseña en blanco o "Sur@Connect2026!"
-4. Si falla: reiniciar la VM → F8 durante arranque → Modo seguro
-5. En modo seguro, iniciar sesión como administrador local
-6. Restablecer contraseña: net user Administrator NuevaContraseña
-7. Reiniciar normalmente y ejecutar la configuración SMB documentada
-```
- 
-### Estado
- 
-El procedimiento de recuperación fue identificado pero no pudo ejecutarse antes de la fecha de entrega. La configuración SMB permanece completamente documentada y lista para implementarse en cuanto la VM sea accesible.
- 
----
- 
-## 5. Métricas de la Implementación
+## 4. Métricas de la Implementación
  
 | Métrica | Valor |
 |---|---|
 | Zonas de red implementadas | 4 (WAN, LAN, Servidores Internos, DMZ) |
 | Máquinas virtuales desplegadas | 8 |
-| Requerimientos completados | 5 de 6 |
+| Requerimientos completados | 6 de 6 |
 | GPOs implementadas y validadas | 4 |
 | Usuarios de dominio creados | 2 (juan.garcia, soporte.tecnico01) |
 | Puertos de Active Directory habilitados en pfSense | 11 (53, 88, 123, 135, 389, 445, 636, 3268, 3269, 49152-65535) |
@@ -134,7 +94,7 @@ El procedimiento de recuperación fue identificado pero no pudo ejecutarse antes
  
 ---
  
-## 6. Lecciones Aprendidas
+## 5. Lecciones Aprendidas
  
 **Snapshots y sincronización horaria:** El uso de snapshots en VMware puede causar desfase horario que rompe Kerberos. La lección es siempre ejecutar `w32tm /resync /force` después de restaurar un snapshot antes de hacer cualquier prueba de autenticación.
  
@@ -144,15 +104,20 @@ El procedimiento de recuperación fue identificado pero no pudo ejecutarse antes
  
 **Squid sin SSL Inspection:** La decisión de filtrar por SNI en lugar de implementar SSL Inspection simplificó considerablemente la configuración al eliminar la necesidad de distribuir certificados CA a todos los equipos cliente, sin sacrificar la capacidad de bloquear dominios HTTPS.
  
-**Gestión de credenciales en VMs:** El incidente de SRV-FILES evidencia la importancia de documentar y centralizar las credenciales de cada VM desde el momento de su creación, y de verificar el acceso a todas las VMs antes de la fase final de implementación.
+**Doble capa de permisos en SMB:** Aplicar permisos tanto a nivel de share SMB como a nivel de NTFS ACL garantiza que el acceso esté restringido independientemente del método por el que un usuario intente acceder al recurso. Una sola capa no es suficiente en entornos con Active Directory.
  
 ---
  
-## 7. Conclusión del Análisis
+## 6. Conclusión del Análisis
  
-La implementación de la red empresarial de SurConnect IT Solutions cumplió con los objetivos principales del proyecto. La arquitectura de segmentación por zonas quedó operativa y verificada, el principio de mínimo privilegio fue aplicado consistentemente en todas las reglas de firewall, la autenticación centralizada con AD DS y las GPOs quedaron funcionando correctamente, y el portal corporativo es accesible de forma segura desde la LAN y desde Internet simulado.
- 
-El único requerimiento que no alcanzó validación en producción fue R6 (SMB), afectado por un incidente técnico ajeno a errores de diseño o configuración. La solución está completamente documentada y es reproducible en cuanto la VM sea accesible.
+La implementación de la red empresarial de SurConnect IT Solutions cumplió al 100% con los objetivos del proyecto. La arquitectura de segmentación por zonas quedó operativa y verificada, el principio de mínimo privilegio fue aplicado consistentemente en todas las reglas de firewall, la autenticación centralizada con AD DS y las GPOs quedaron funcionando correctamente en equipos Windows y Linux, el repositorio de software quedó restringido exclusivamente al grupo de Soporte TI, y el portal corporativo es accesible de forma segura desde la LAN y desde Internet simulado.
  
 El proyecto demuestra que es posible implementar una infraestructura de red empresarial segura y segmentada en un entorno virtualizado con herramientas de código abierto (pfSense, Ubuntu) y licencias académicas (Windows Server 2022), aplicando estándares de la industria como Kerberos v5, SMB con ACLs, HTTPS con TLS y filtrado de contenido por categorías.
+ 
+---
+ 
+*Documentado por: Sara Santacruz Corredor*  
+*Asignatura: Redes y Comunicación de Datos — 2026-1*  
+*Empresa: SurConnect IT Solutions*  
+*Dominio: sdmc.net*
  
