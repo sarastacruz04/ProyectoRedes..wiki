@@ -1,6 +1,6 @@
 # Conclusiones y Referencias
  
-Responsable: Diego Alejandro Gómez
+**Responsable: Diego Alejandro Gómez
 Asignatura: Redes y Comunicación de Datos — 2026-1  
 Empresa: SurConnect IT Solutions  
 Dominio: sdmc.net
