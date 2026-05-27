@@ -1,9 +1,10 @@
 # Control de Acceso y Seguridad Perimetral — 5.3
 
-**Responsable:** Diego Alejandro Gómez  
-**Asignatura:** Redes y Comunicación de Datos — 2026-1  
-**Empresa:** SurConnect IT Solutions  
-**Dominio:** `sdmc.net`
+**Responsable:** Diego Gomez Papagayo  
+**Requerimiento cubierto:** R2, R3 y R7 — Control de acceso perimetral y filtrado web  
+**Dispositivo:** FW-PFSENSE — pfSense 2.7 — Todas las zonas  
+**Dominio:** `sdmc.net`  1. 1. 1. 
+**Tecnología:** pfSense + Squid + SquidGuard
 
 -----
 
